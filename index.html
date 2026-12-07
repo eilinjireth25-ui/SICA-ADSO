@@ -1,0 +1,496 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SICA-ADSO</title>
+
+    <style>
+        /* Estilos generales */
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f0f4f2;
+            color: #26352d;
+        }
+
+        /* Encabezado */
+        header {
+            background: #21643c;
+            color: white;
+            padding: 20px 35px;
+        }
+
+        header h1 {
+            margin: 0;
+        }
+
+        header p {
+            margin-bottom: 0;
+        }
+
+        /* Barra de navegación */
+        nav {
+            background: #174b2d;
+            padding: 12px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            background: #287b49;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #195c34;
+        }
+
+        /* Contenedor de cada interfaz */
+        section {
+            display: none;
+            max-width: 1100px;
+            margin: 35px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px #00000012;
+        }
+
+        .activo {
+            display: block;
+        }
+
+        h2 {
+            color: #21643c;
+        }
+
+        /* Formulario de inicio de sesión */
+        .login {
+            max-width: 420px;
+            text-align: center;
+        }
+
+        label {
+            display: block;
+            text-align: left;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 11px;
+            margin: 8px 0;
+            border: 1px solid #cccccc;
+            border-radius: 6px;
+            background: white;
+        }
+
+        .login button {
+            width: 100%;
+            margin-top: 15px;
+        }
+
+        /* Filtros */
+        .filtros {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .filtros div {
+            flex: 1;
+            min-width: 150px;
+        }
+
+        /* Tablas */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th {
+            background: #21643c;
+            color: white;
+        }
+
+        th, td {
+            padding: 13px;
+            border: 1px solid #dddddd;
+            text-align: left;
+        }
+
+        tr:nth-child(even) {
+            background: #f5f8f6;
+        }
+
+        /* Tarjetas de indicadores */
+        .tarjetas {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin: 25px 0;
+        }
+
+        .tarjeta {
+            flex: 1;
+            min-width: 150px;
+            background: #e8f3eb;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            border-left: 5px solid #287b49;
+        }
+
+        .tarjeta h1 {
+            font-size: 35px;
+            margin: 10px;
+            color: #21643c;
+        }
+
+        .ausente {
+            color: #c0392b;
+            font-weight: bold;
+        }
+
+        .presente {
+            color: #218c45;
+            font-weight: bold;
+        }
+
+        .retardo {
+            color: #d68910;
+            font-weight: bold;
+        }
+
+        .alerta {
+            background: #fce8e6;
+            color: #a93226;
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        footer {
+            text-align: center;
+            color: #777777;
+            padding: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Encabezado principal -->
+    <header>
+        <h1>SICA-ADSO</h1>
+        <p>Sistema de Control de Asistencia de Aprendices</p>
+    </header>
+
+    <!-- Navegación para visualizar los prototipos -->
+    <nav>
+        <button onclick="mostrar('login')">Inicio de sesión</button>
+        <button onclick="mostrar('instructor')">Instructor</button>
+        <button onclick="mostrar('aprendiz')">Aprendiz</button>
+        <button onclick="mostrar('administrador')">Administrador</button>
+    </nav>
+
+    <!-- PROTOTIPO 1: INICIO DE SESIÓN -->
+    <section id="login" class="login activo">
+
+        <h2>Bienvenido a SICA-ADSO</h2>
+        <p>Ingresa tus credenciales</p>
+
+        <label>Correo institucional</label>
+        <input type="email" placeholder="Correo institucional">
+
+        <label>Contraseña</label>
+        <input type="password" placeholder="Contraseña">
+
+        <label>Seleccionar rol</label>
+        <select id="rol">
+            <option value="instructor">Instructor</option>
+            <option value="aprendiz">Aprendiz</option>
+            <option value="administrador">Administrador</option>
+        </select>
+
+        <button onclick="ingresar()">Iniciar sesión</button>
+
+    </section>
+
+    <!-- PROTOTIPO 2: INSTRUCTOR -->
+    <section id="instructor">
+
+        <h2>Registro diario de asistencia</h2>
+        <p>Instructor: Carlos Rodríguez</p>
+
+        <div class="filtros">
+
+            <div>
+                <label>Ficha</label>
+                <select>
+                    <option>3001001</option>
+                </select>
+            </div>
+
+            <div>
+                <label>Fecha</label>
+                <input type="date" value="2026-12-01">
+            </div>
+
+            <div>
+                <label>Competencia</label>
+                <select>
+                    <option>Bases de datos</option>
+                    <option>Desarrollo de software</option>
+                </select>
+            </div>
+
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Documento</th>
+                    <th>Aprendiz</th>
+                    <th>Estado de asistencia</th>
+                    <th>Observaciones</th>
+                </tr>
+            </thead>
+
+            <tbody id="listaAprendices"></tbody>
+        </table>
+
+        <button onclick="alert('Registro simulado correctamente')">
+            Guardar asistencia
+        </button>
+
+        <button onclick="mostrar('login')">Cerrar sesión</button>
+
+    </section>
+
+    <!-- PROTOTIPO 3: APRENDIZ -->
+    <section id="aprendiz">
+
+        <h2>Mi historial de asistencia</h2>
+        <p>Aprendiz: Laura Gómez | Ficha: 3001001</p>
+
+        <div class="tarjetas">
+
+            <div class="tarjeta">
+                <p>Sesiones registradas</p>
+                <h1>4</h1>
+            </div>
+
+            <div class="tarjeta">
+                <p>Asistencia efectiva</p>
+                <h1>25%</h1>
+            </div>
+
+            <div class="tarjeta">
+                <p>Inasistencias</p>
+                <h1>3</h1>
+            </div>
+
+        </div>
+
+        <div class="filtros">
+            <div>
+                <label>Fecha inicial</label>
+                <input type="date" value="2026-12-01">
+            </div>
+
+            <div>
+                <label>Fecha final</label>
+                <input type="date" value="2026-12-31">
+            </div>
+
+            <div>
+                <label>Competencia</label>
+                <select>
+                    <option>Todas</option>
+                    <option>Bases de datos</option>
+                    <option>Desarrollo de software</option>
+                    <option>Programación web</option>
+                </select>
+            </div>
+        </div>
+
+        <table>
+            <tr>
+                <th>Fecha</th>
+                <th>Competencia</th>
+                <th>Instructor</th>
+                <th>Estado</th>
+            </tr>
+
+            <tr>
+                <td>01/12/2026</td>
+                <td>Bases de datos</td>
+                <td>Carlos Rodríguez</td>
+                <td class="presente">Presente</td>
+            </tr>
+
+            <tr>
+                <td>02/12/2026</td>
+                <td>Bases de datos</td>
+                <td>Carlos Rodríguez</td>
+                <td class="ausente">Ausente</td>
+            </tr>
+
+            <tr>
+                <td>03/12/2026</td>
+                <td>Desarrollo de software</td>
+                <td>Andrea Torres</td>
+                <td class="ausente">Ausente</td>
+            </tr>
+
+            <tr>
+                <td>04/12/2026</td>
+                <td>Programación web</td>
+                <td>Carlos Rodríguez</td>
+                <td class="ausente">Ausente</td>
+            </tr>
+        </table>
+
+        <button onclick="window.print()">Imprimir resumen</button>
+        <button onclick="mostrar('login')">Cerrar sesión</button>
+
+    </section>
+
+    <!-- PROTOTIPO 4: ADMINISTRADOR -->
+    <section id="administrador">
+
+        <h2>Panel de administración</h2>
+        <p>Administradora: Mariana Ruiz</p>
+
+        <div class="tarjetas">
+
+            <div class="tarjeta">
+                <p>Aprendices</p>
+                <h1>15</h1>
+            </div>
+
+            <div class="tarjeta">
+                <p>Instructores</p>
+                <h1>3</h1>
+            </div>
+
+            <div class="tarjeta">
+                <p>Fichas activas</p>
+                <h1>2</h1>
+            </div>
+
+            <div class="tarjeta">
+                <p>Alertas</p>
+                <h1>1</h1>
+            </div>
+
+        </div>
+
+        <h2>Alertas de inasistencia</h2>
+
+        <div class="alerta">
+            Se identificaron aprendices con tres o más
+            inasistencias injustificadas.
+        </div>
+
+        <table>
+            <tr>
+                <th>Aprendiz</th>
+                <th>Ficha</th>
+                <th>Inasistencias</th>
+                <th>Estado</th>
+            </tr>
+
+            <tr>
+                <td>Laura Gómez</td>
+                <td>3001001</td>
+                <td>3</td>
+                <td class="ausente">Alerta activa</td>
+            </tr>
+        </table>
+
+        <button onclick="window.print()">Generar reporte</button>
+        <button onclick="mostrar('login')">Cerrar sesión</button>
+
+    </section>
+
+    <footer>
+        SICA-ADSO | Proyecto académico SENA - 2026
+    </footer>
+
+    <script>
+
+        // Permite cambiar entre las cuatro interfaces
+        function mostrar(id) {
+            document.querySelectorAll("section").forEach(seccion => {
+                seccion.classList.remove("activo");
+            });
+
+            document.getElementById(id).classList.add("activo");
+        }
+
+        // Simula el ingreso según el rol seleccionado
+        function ingresar() {
+            const rol = document.getElementById("rol").value;
+            mostrar(rol);
+        }
+
+        // Datos de ejemplo de los aprendices
+        const aprendices = [
+            ["1000000001", "Laura Gómez", "Presente"],
+            ["1000000002", "Daniel Martínez", "Retardo"],
+            ["1000000003", "Valentina López", "Ausente"],
+            ["1000000010", "Juan Pérez", "Presente"],
+            ["1000000011", "Camila Díaz", "Presente"],
+            ["1000000012", "Andrés Vargas", "Presente"],
+            ["1000000013", "Paula Moreno", "Presente"],
+            ["1000000014", "Felipe Rojas", "Presente"]
+        ];
+
+        // Estados disponibles de asistencia
+        const estados = [
+            "Presente",
+            "Ausente",
+            "Retardo",
+            "Excusa Justificada"
+        ];
+
+        // Generar las filas de la tabla del instructor
+        document.getElementById("listaAprendices").innerHTML =
+            aprendices.map(aprendiz => `
+                <tr>
+                    <td>${aprendiz[0]}</td>
+                    <td>${aprendiz[1]}</td>
+                    <td>
+                        <select>
+                            ${estados.map(estado => `
+                                <option ${estado === aprendiz[2] ? "selected" : ""}>
+                                    ${estado}
+                                </option>
+                            `).join("")}
+                        </select>
+                    </td>
+                    <td>
+                        <input placeholder="Observación">
+                    </td>
+                </tr>
+            `).join("");
+
+    </script>
+
+</body>
+</html>
